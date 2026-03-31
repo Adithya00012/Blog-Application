@@ -1,0 +1,302 @@
+{% load static blog_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #3b82f6;
+      --primary-hover: #2563eb;
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.2s ease, text-decoration 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .header-nav {
+      background: var(--card-bg);
+      padding: 1rem 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .header-nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-nav a.brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .header-nav .brand span {
+      color: var(--primary-color);
+    }
+
+    .header-nav .search-link {
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .layout-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    #main-content {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    }
+
+    #main-content h1 {
+      margin-top: 0;
+      font-size: 2.25rem;
+      color: var(--text-main);
+      letter-spacing: -0.025em;
+    }
+
+    #main-content h2 {
+      font-size: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    #main-content .date {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      background: #f3f4f6;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .tags {
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .tags a {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-right: 0.5rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .tags a:hover {
+      background: #c7d2fe;
+      text-decoration: none;
+    }
+
+    #sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .widget {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .widget:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    }
+
+    .widget h3 {
+      margin-top: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .widget ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .widget li {
+      margin-bottom: 0.75rem;
+    }
+
+    .widget li:last-child {
+      margin-bottom: 0;
+    }
+
+    .widget a {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .widget a:hover {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .rss-subscribe {
+      display: inline-block;
+      background: #fb923c;
+      color: white !important;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none !important;
+      margin-top: 1rem;
+      transition: background 0.2s;
+    }
+
+    .rss-subscribe:hover {
+      background: #f97316;
+    }
+
+    .comment {
+      background: #f9fafb;
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .comment .info {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    input[type="submit"] {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    input[type="submit"]:hover {
+      background: var(--primary-hover);
+    }
+    
+    .pagination {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <nav class="header-nav">
+    <div class="container">
+      <a href="{% url 'blog:post_list' %}" class="brand">My<span>Blog</span></a>
+      <a href="{% url 'blog:post_search' %}" class="search-link">🔍 Search</a>
+    </div>
+  </nav>
+
+  <div class="container layout-grid">
+    <main id="main-content">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+    <aside id="sidebar">
+      <div class="widget">
+        <h3>About</h3>
+        <p>Welcome to my modern blog! I've written <strong>{% total_posts %}</strong> posts so far, covering a variety of topics.</p>
+        <a href="{% url 'blog:post_feed' %}" class="rss-subscribe">📬 Subscribe to RSS</a>
+      </div>
+
+      <div class="widget">
+        <h3>Latest posts</h3>
+        {% show_latest_posts 3 %}
+      </div>
+      
+      <div class="widget">
+        <h3>Most commented</h3>
+        {% get_most_commented_posts as most_commented_posts %}
+        <ul>
+          {% for post in most_commented_posts %}
+            <li><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></li>
+          {% empty %}
+            <li>No trending posts yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
